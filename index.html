@@ -198,8 +198,11 @@
   .note{ font-size:.74rem; color:#8a7a55; text-align:center; margin-top:14px; line-height:1.5; }
 
   /* ---------- ESTADO ENCERRADO (depois de 15/07) ---------- */
-  .expired-witch{ width:min(72%,250px); height:auto; display:block; margin:6px auto 0;
+  .expired-witch-wrap{ position:relative; display:inline-block; width:min(72%,250px); margin:6px auto 0; }
+  .expired-witch{ width:100%; height:auto; display:block; position:relative; z-index:2;
     filter:drop-shadow(0 10px 22px rgba(0,0,0,.4)); animation:bob 4.2s ease-in-out infinite; }
+  /* fumaça verde subindo ATRÁS (nas costas) da bruxa */
+  #expired .smoke{ z-index:1; animation:smoke 2.8s ease-out infinite; }
   .expired-say{ margin-top:16px; font-weight:700; color:var(--azul-escuro);
     font-size:clamp(.98rem,4.4vw,1.12rem); line-height:1.5; }
   .expired-say b{ color:var(--maca); }
@@ -374,7 +377,11 @@
       </form>
 
       <div id="expired" style="display:none; text-align:center;">
-        <img src="bruxa.png" alt="A Bruxa Má" class="expired-witch" draggable="false">
+        <div class="expired-witch-wrap">
+          <span class="smoke s1"></span><span class="smoke s2"></span><span class="smoke s3"></span>
+          <span class="smoke s4"></span><span class="smoke s5"></span>
+          <img src="bruxa.png" alt="A Bruxa Má" class="expired-witch" draggable="false">
+        </div>
         <p class="expired-say">
           Que pena... as confirmações só podiam ser feitas até dia <b>15/07</b>.
           <br>Mas se você quiser uma <b>maçã</b> 🍎, eu tenho!
@@ -474,7 +481,7 @@ function syncChoice(){
   if (ausente){
     witchEl.classList.add('show');
     // aparece no meio e some sozinha, deixando o formulário livre
-    window._witchTimer = setTimeout(() => witchEl.classList.remove('show'), 3200);
+    window._witchTimer = setTimeout(() => witchEl.classList.remove('show'), 5000);
   } else {
     witchEl.classList.remove('show');
   }
@@ -620,6 +627,7 @@ if (new Date() >= PRAZO_FIM){
   const dl = rsvp.querySelector('.deadline-top'); if (dl) dl.style.display = 'none';
   form.style.display = 'none';
   document.getElementById('expired').style.display = 'block';
+  document.body.classList.add('ausente'); // fundo escuro da floresta
 }
 </script>
 </body>
