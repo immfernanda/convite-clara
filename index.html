@@ -201,8 +201,20 @@
   .expired-witch-wrap{ position:relative; display:inline-block; width:min(72%,250px); margin:6px auto 0; }
   .expired-witch{ width:100%; height:auto; display:block; position:relative; z-index:2;
     filter:drop-shadow(0 10px 22px rgba(0,0,0,.4)); animation:bob 4.2s ease-in-out infinite; }
-  /* fumaça verde subindo ATRÁS (nas costas) da bruxa */
-  #expired .smoke{ z-index:1; animation:smoke 2.8s ease-out infinite; }
+  /* fumaça verde subindo ATRÁS (nas costas) da bruxa — bem espalhada */
+  #expired .smoke{ z-index:1; height:70%; filter:blur(11px);
+    animation:smokeWide 3.6s ease-out infinite; }
+  #expired .smoke.s1{ left:8%;   width:64%; }
+  #expired .smoke.s2{ left:-34%; width:72%; animation-delay:.5s; }
+  #expired .smoke.s3{ left:70%;  width:68%; animation-delay:1.0s; }
+  #expired .smoke.s4{ left:-14%; width:76%; animation-delay:1.6s; }
+  #expired .smoke.s5{ left:42%;  width:62%; animation-delay:2.2s; }
+  @keyframes smokeWide{
+    0%{   transform:translate(0,60%)  scale(.3);  opacity:0; }
+    18%{  opacity:.8; }
+    60%{  opacity:.55; }
+    100%{ transform:translate(0,-115%) scale(2.5); opacity:0; }
+  }
   .expired-say{ margin-top:16px; font-weight:700; color:var(--azul-escuro);
     font-size:clamp(.98rem,4.4vw,1.12rem); line-height:1.5; }
   .expired-say b{ color:var(--maca); }
@@ -233,7 +245,10 @@
   }
   #witch.show{ transform:translate(-50%,-50%) scale(1); opacity:1; }
   .witch-img{ width:100%; height:auto; display:block; position:relative; z-index:2;
-    filter:drop-shadow(0 8px 16px rgba(0,0,0,.45)); }
+    filter:drop-shadow(0 8px 16px rgba(0,0,0,.45));
+    animation:witchfloat 3.6s ease-in-out infinite; }
+  @keyframes witchfloat{ 0%,100%{ transform:translateY(0) rotate(-1deg); }
+    50%{ transform:translateY(-9px) rotate(1.5deg); } }
   .witch-say{ position:absolute; top:2%; right:58%; left:auto; z-index:3;
     background:rgba(22,10,32,.9); color:#bff7b0; font-weight:700; font-size:.8rem;
     padding:7px 11px; border-radius:13px 13px 2px 13px; border:1px solid #3f8a38;
